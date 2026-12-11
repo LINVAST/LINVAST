@@ -21,9 +21,9 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             LoopInvariantTests.AssertOwnedTree(root);
         }
 
-        [TestCase("(int)1.5", "int")]
+        [TestCase("(int)1.5", "int32")]
         [TestCase("(String)value", "string")]
-        [TestCase("(int[])values", "int[]")]
+        [TestCase("(int[])values", "int32[]")]
         [TestCase("(java.util.List<String>)values", "java.util.List")]
         public void CastPreservesItsTypeAndOperand(string source, string expectedType)
         {

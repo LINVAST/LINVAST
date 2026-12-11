@@ -16,7 +16,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
             var declaration = this.ParseSingle<DeclStatNode>("count: int = 1\n");
             var variable = declaration.DeclaratorList.Declarators.Single().As<VarDeclNode>();
 
-            Assert.That(declaration.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(declaration.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(variable.Identifier, Is.EqualTo("count"));
             Assert.That(variable.Initializer, Is.TypeOf<LitExprNode>());
         }
@@ -26,7 +26,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
         {
             var declaration = this.ParseSingle<DeclStatNode>("items: List[int] = values\n");
 
-            Assert.That(declaration.Specifiers.TypeName, Is.EqualTo("List[int]"));
+            Assert.That(declaration.Specifiers.TypeName, Is.EqualTo("List[int32]"));
         }
 
         [Test]
@@ -141,7 +141,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
             Assert.That(nodes.Count, Is.EqualTo(2));
 
             var decl = nodes[0].As<DeclStatNode>();
-            Assert.That(decl.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(decl.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(decl.DeclaratorList.Declarators.Single().As<VarDeclNode>().Identifier, Is.EqualTo("a"));
             Assert.That(decl.DeclaratorList.Declarators.Single().As<VarDeclNode>().Initializer!.As<LitExprNode>().Value, Is.EqualTo(0));
 
@@ -161,7 +161,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
             Assert.That(nodes.Count, Is.EqualTo(2));
 
             var decl = nodes[0].As<DeclStatNode>();
-            Assert.That(decl.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(decl.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(decl.DeclaratorList.Declarators.Single().As<VarDeclNode>().Identifier, Is.EqualTo("count"));
             Assert.That(decl.DeclaratorList.Declarators.Single().As<VarDeclNode>().Initializer!.As<LitExprNode>().Value, Is.EqualTo(1));
 

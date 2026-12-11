@@ -213,6 +213,13 @@ namespace LINVAST.Imperative.Builders.Java
         private static string NormalizeBuiltinType(string name) => name switch
         {
             "boolean" => "bool",
+            "byte" => "int8",
+            "short" => "int16",
+            "int" => "int32",
+            "long" => "int64",
+            "float" => "float32",
+            "double" => "float64",
+            "char" => "char",
             "String" or "java.lang.String" => "string",
             "Object" or "java.lang.Object" => "object",
             _ => name,

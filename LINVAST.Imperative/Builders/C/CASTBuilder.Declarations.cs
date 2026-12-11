@@ -384,13 +384,44 @@ namespace LINVAST.Imperative.Builders.C
         {
             int structIndex = Array.FindLastIndex(specs, spec => spec.StartsWith("struct ", StringComparison.Ordinal) || spec.StartsWith("union ", StringComparison.Ordinal));
             int unsignedIndex = Array.IndexOf(specs, "unsigned");
+            int signedIndex = Array.IndexOf(specs, "signed");
             string type = structIndex != -1
                 ? specs[structIndex]
                 : unsignedIndex != -1
-                    ? string.Join(' ', specs[unsignedIndex..])
-                    : specs.Last();
+                    ? NormalizeCType(string.Join(' ', specs[unsignedIndex..]))
+                    : signedIndex != -1
+                        ? NormalizeCType(string.Join(' ', specs[signedIndex..]))
+                        : NormalizeCType(specs.Last());
             return new DeclSpecsNode(line, string.Join(' ', specs), type);
         }
+
+        private static string NormalizeCType(string type) => type switch
+        {
+            "int" => "int32",
+            "short" => "int16",
+            "long" => "int64",
+            "long long" => "int64",
+            "long long int" => "int64",
+            "signed long long" => "int64",
+            "signed long long int" => "int64",
+            "signed int" => "int32",
+            "signed short" => "int16",
+            "signed short int" => "int16",
+            "float" => "float32",
+            "double" => "float64",
+            "char" => "char",
+            "signed char" => "int8",
+            "unsigned char" => "uint8",
+            "unsigned short" => "uint16",
+            "unsigned short int" => "uint16",
+            "unsigned int" => "uint32",
+            "unsigned long" => "uint64",
+            "unsigned long int" => "uint64",
+            "unsigned long long" => "uint64",
+            "unsigned long long int" => "uint64",
+            "_Bool" => "bool",
+            _ => type,
+        };
 
         private static bool TryGetSingleStructSpecifier([NotNull] DeclarationSpecifiersContext ctx, out StructOrUnionSpecifierContext? structCtx)
         {
@@ -418,7 +449,7 @@ namespace LINVAST.Imperative.Builders.C
             if (ctx.typeSpecifier() is { } innerType && ctx.pointer() is not null)
                 return $"{TypeSpecifierText(innerType)}{ctx.pointer().GetText()}";
 
-            return ctx.GetText() == "_Bool" ? "bool" : ctx.GetText();
+            return ctx.GetText();
         }
 
         private static string StructTypeName([NotNull] StructOrUnionSpecifierContext ctx)

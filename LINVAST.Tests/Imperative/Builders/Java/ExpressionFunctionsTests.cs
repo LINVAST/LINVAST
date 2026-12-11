@@ -135,8 +135,8 @@ namespace LINVAST.Tests.Imperative.Builders.Java
         {
             this.AssertFunctionCallExpression("new Integer(3)", "Integer", 3);
             this.AssertFunctionCallExpression("new <int>Point('a')", "Point", 'a');
-            this.AssertFunctionCallExpression("new Point<int>(3)", "Point<int>", 3);
-            this.AssertFunctionCallExpression("new <string>Point<double>(3.8)", "Point<double>", 3.8);
+            this.AssertFunctionCallExpression("new Point<int32>(3)", "Point<int32>", 3);
+            this.AssertFunctionCallExpression("new <string>Point<float64>(3.8)", "Point<float64>", 3.8);
 
             ArrAccessExprNode array = this.AssertExpression("new int[2][3]").As<ArrAccessExprNode>();
             Assert.That(array.IndexExpression, Is.InstanceOf<ExprListNode>());
@@ -181,7 +181,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             this.AssertExpressionValue("3 ^ 1", 3 ^ 1);
             this.AssertExpressionValue("8 >>> 1", 8 >> 1);
             CastExprNode cast = this.GenerateAST("(int)(1 + 2)").As<CastExprNode>();
-            Assert.That(cast.TargetType.TypeName, Is.EqualTo("int"));
+            Assert.That(cast.TargetType.TypeName, Is.EqualTo("int32"));
             Assert.That(LINVAST.Imperative.Visitors.ConstantExpressionEvaluator.Evaluate(cast.Operand), Is.EqualTo(3));
         }
 
@@ -263,7 +263,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
         public void TestExprRest()
         {
             this.AssertFunctionCallExpression("Point::new", "Point");
-            this.AssertFunctionCallExpression("Point<int>::new", "Point<int>");
+            this.AssertFunctionCallExpression("Point<int32>::new", "Point<int32>");
             this.AssertFunctionCallExpression("super.f(3)", "super.f", 3);
             this.AssertFunctionCallExpression("super.g('a')", "super.g", 'a');
         }

@@ -83,7 +83,21 @@ namespace LINVAST.Imperative.Builders.Pseudo
             }
 
 
-            string GetTypeName() => ctx.type()?.typename().GetText() ?? "void";
+            string GetTypeName() {
+            string text = ctx.type()?.typename().GetText() ?? "void";
+            return text switch {
+                "int" => "int32",
+                "long" => "int64",
+                "short" => "int16",
+                "byte" => "int8",
+                "float" => "float32",
+                "double" => "float64",
+                "bool" => "bool",
+                "string" => "string",
+                "void" => "void",
+                _ => text,
+            };
+        }
         }
 
         /// <summary>

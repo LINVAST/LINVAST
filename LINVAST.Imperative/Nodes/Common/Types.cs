@@ -26,33 +26,45 @@ namespace LINVAST.Imperative.Nodes.Common
     /// </summary>
     public static class Types
     {
-        private static ImmutableDictionary<string, TypeCode> _types = new Dictionary<string, TypeCode>() {
-            // TODO add _t types
-            { "byte" , TypeCode.Byte },
-            { "signed byte" , TypeCode.SByte },
-            { "bool" , TypeCode.Boolean },
-            { "boolean" , TypeCode.Boolean },
-            { "char" , TypeCode.Char },
-            { "short" , TypeCode.Int16 },
-            { "signed short" , TypeCode.Int16 },
-            { "unsigned short" , TypeCode.UInt16 },
-            { "integer" , TypeCode.Int32 },
-            { "int" , TypeCode.Int32 },
-            { "signed int" , TypeCode.Int32 },
-            { "unsigned int" , TypeCode.UInt32 },
-            { "long" , TypeCode.Int64 },
-            { "long long" , TypeCode.Int64 },
-            { "signed long" , TypeCode.Int64 },
-            { "signed long long" , TypeCode.Int64 },
-            { "unsigned long" , TypeCode.UInt64 },
-            { "unsigned long long" , TypeCode.UInt64 },
-            { "float" , TypeCode.Single },
-            { "single" , TypeCode.Single },
-            { "double" , TypeCode.Double },
-            { "real" , TypeCode.Double },
-            { "decimal" , TypeCode.Decimal },
-            { "string" , TypeCode.String },
-        }.ToImmutableDictionary();
+        private static readonly ImmutableDictionary<string, (TypeCode Code, int Size)> _types =
+            new Dictionary<string, (TypeCode, int)>()
+            {
+                { "bool", (TypeCode.Boolean, 1) },
+                { "boolean", (TypeCode.Boolean, 1) },
+                { "byte", (TypeCode.Byte, 1) },
+                { "signed byte", (TypeCode.SByte, 1) },
+                { "int8", (TypeCode.SByte, 1) },
+                { "uint8", (TypeCode.Byte, 1) },
+                { "char", (TypeCode.Char, 2) },
+                { "int16", (TypeCode.Int16, 2) },
+                { "short", (TypeCode.Int16, 2) },
+                { "signed short", (TypeCode.Int16, 2) },
+                { "uint16", (TypeCode.UInt16, 2) },
+                { "unsigned short", (TypeCode.UInt16, 2) },
+                { "int32", (TypeCode.Int32, 4) },
+                { "int", (TypeCode.Int32, 4) },
+                { "signed int", (TypeCode.Int32, 4) },
+                { "uint32", (TypeCode.UInt32, 4) },
+                { "unsigned int", (TypeCode.UInt32, 4) },
+                { "int64", (TypeCode.Int64, 8) },
+                { "long", (TypeCode.Int64, 8) },
+                { "long long", (TypeCode.Int64, 8) },
+                { "signed long", (TypeCode.Int64, 8) },
+                { "signed long long", (TypeCode.Int64, 8) },
+                { "uint64", (TypeCode.UInt64, 8) },
+                { "unsigned long", (TypeCode.UInt64, 8) },
+                { "unsigned long long", (TypeCode.UInt64, 8) },
+                { "float32", (TypeCode.Single, 4) },
+                { "float", (TypeCode.Single, 4) },
+                { "single", (TypeCode.Single, 4) },
+                { "float64", (TypeCode.Double, 8) },
+                { "double", (TypeCode.Double, 8) },
+                { "real", (TypeCode.Double, 8) },
+                { "decimal", (TypeCode.Decimal, 16) },
+                { "string", (TypeCode.String, 0) },
+                { "object", (TypeCode.Object, 0) },
+                { "void", (TypeCode.Empty, 0) },
+            }.ToImmutableDictionary();
 
 
         /// <summary>
@@ -61,7 +73,18 @@ namespace LINVAST.Imperative.Nodes.Common
         /// <param name="name">The type name to look up.</param>
         /// <returns>The corresponding <see cref="TypeCode"/>, or <c>null</c> if the type name is unknown.</returns>
         public static TypeCode? TypeCodeFor(string name)
-            => _types.GetValueOrDefault(name.ToLower());
+            => _types.GetValueOrDefault(name.ToLower()).Code;
+
+        /// <summary>
+        /// Gets the size in bytes for the specified type name.
+        /// </summary>
+        /// <param name="name">The type name to look up.</param>
+        /// <returns>The size in bytes, or <c>null</c> if the type name is unknown or has no fixed size (e.g., string, object).</returns>
+        public static int? SizeFor(string name)
+        {
+            var entry = _types.GetValueOrDefault(name.ToLower());
+            return entry.Code != TypeCode.Empty ? entry.Size : (int?)null;
+        }
 
         /// <summary>
         /// Converts a <see cref="TypeCode"/> to its corresponding .NET <see cref="Type"/>.

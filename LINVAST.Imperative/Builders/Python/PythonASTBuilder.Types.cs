@@ -17,7 +17,12 @@ namespace LINVAST.Imperative.Builders.Python
                 string name = expression.atom().GetText() + string.Concat(qualifiers.Select(t => t.GetText()));
                 string normalized = name switch {
                     "str" or "builtins.str" => "string",
+                    "int" or "builtins.int" => "int32",
+                    "float" or "builtins.float" => "float64",
+                    "bool" or "builtins.bool" => "bool",
                     "Any" or "typing.Any" => "object",
+                    "None" or "builtins.None" => "void",
+                    "bytes" or "builtins.bytes" => "bytes",
                     _ => name,
                 };
                 // Recurse into arguments, but preserve qualified names and string literals.

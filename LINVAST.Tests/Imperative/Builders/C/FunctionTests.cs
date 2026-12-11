@@ -34,7 +34,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
                 "\nint f() { }",
                 2,
                 "f",
-                "int",
+                "int32",
                 isVariadic: false,
                 AccessModifiers.Unspecified
             );
@@ -56,7 +56,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
         [Test]
         public void SingleParameterDefinitionTest()
         {
-            this.AssertFunctionSignature("\n\n\nvoid f(int x) { }", 4, "f", @params: ("int", "x"));
+            this.AssertFunctionSignature("\n\n\nvoid f(int x) { }", 4, "f", @params: ("int32", "x"));
         }
 
         [Test]
@@ -64,7 +64,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertFunctionSignature(
                 @"void f(int x, double y, float z, Point t) { }", 1, "f",
-                @params: new[] { ("int", "x"), ("double", "y"), ("float", "z"), ("Point", "t") }
+                @params: new[] { ("int32", "x"), ("float64", "y"), ("float32", "z"), ("Point", "t") }
             );
         }
 
@@ -75,7 +75,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
                 unsigned int f(int x) { 
                     return x;
                 }",
-                2, "f", "unsigned int", @params: ("int", "x")
+                2, "f", "uint32", @params: ("int32", "x")
             );
             Assert.That(f.Definition, Is.Not.Null);
             Assert.That(f.Definition!.Children.Single(), Is.InstanceOf<JumpStatNode>());
@@ -89,7 +89,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
                     int z = 4;
                     return 3.0;
                 }",
-                2, "f", "float", isVariadic: true, @params: ("unsigned int", "x")
+                2, "f", "float32", isVariadic: true, @params: ("uint32", "x")
             );
             Assert.That(f.IsVariadic, Is.True);
             Assert.That(f.Definition, Is.Not.Null);

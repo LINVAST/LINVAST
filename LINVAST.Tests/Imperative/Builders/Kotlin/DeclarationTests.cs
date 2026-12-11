@@ -48,7 +48,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
         {
             // val x: Int
             DeclStatNode node = this.GenerateAST("val x: Int").As<DeclStatNode>();
-            Assert.That(node.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(node.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(node.DeclaratorList.Declarators.Single().Identifier, Is.EqualTo("x"));
         }
 
@@ -100,7 +100,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
             DeclStatNode node = new KotlinASTBuilder()
                 .BuildFromSource("typealias MyInt = Int", p => p.typeAlias())
                 .As<DeclStatNode>();
-            Assert.That(node.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(node.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(node.DeclaratorList.Declarators.Single().Identifier, Is.EqualTo("MyInt"));
         }
     }

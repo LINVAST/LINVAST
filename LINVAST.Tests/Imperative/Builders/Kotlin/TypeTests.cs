@@ -11,45 +11,45 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
         private static TypeNameNode ParseType(string source)
             => new KotlinASTBuilder().BuildFromSource(source, p => p.type()).As<TypeNameNode>();
 
-        [TestCase("Int", "int")]
-        [TestCase("Long", "long")]
-        [TestCase("Short", "short")]
-        [TestCase("Byte", "byte")]
-        [TestCase("Float", "float")]
-        [TestCase("Double", "double")]
+        [TestCase("Int", "int32")]
+        [TestCase("Long", "int64")]
+        [TestCase("Short", "int16")]
+        [TestCase("Byte", "int8")]
+        [TestCase("Float", "float32")]
+        [TestCase("Double", "float64")]
         [TestCase("Boolean", "bool")]
         [TestCase("Char", "char")]
         [TestCase("String", "string")]
         [TestCase("Any", "object")]
         [TestCase("Unit", "void")]
-        [TestCase("kotlin.Int", "int")]
+        [TestCase("kotlin.Int", "int32")]
         [TestCase("kotlin.Unit", "void")]
-        [TestCase("Int?", "int?")]
-        [TestCase("(Int)", "int")]
-        [TestCase("(Int)?", "int?")]
-        [TestCase("Array<Int>", "int[]")]
-        [TestCase("kotlin.Array<kotlin.Int>", "int[]")]
-        [TestCase("Array<Array<Int>>", "int[][]")]
-        [TestCase("Array<Int?>", "int?[]")]
-        [TestCase("Array<Int>?", "int[]?")]
-        [TestCase("Array<Int?>?", "int?[]?")]
-        [TestCase("Array<IntArray>", "int[][]")]
-        [TestCase("IntArray", "int[]")]
-        [TestCase("LongArray", "long[]")]
-        [TestCase("ShortArray", "short[]")]
-        [TestCase("ByteArray", "byte[]")]
-        [TestCase("FloatArray", "float[]")]
-        [TestCase("DoubleArray", "double[]")]
+        [TestCase("Int?", "int32?")]
+        [TestCase("(Int)", "int32")]
+        [TestCase("(Int)?", "int32?")]
+        [TestCase("Array<Int>", "int32[]")]
+        [TestCase("kotlin.Array<kotlin.Int>", "int32[]")]
+        [TestCase("Array<Array<Int>>", "int32[][]")]
+        [TestCase("Array<Int?>", "int32?[]")]
+        [TestCase("Array<Int>?", "int32[]?")]
+        [TestCase("Array<Int?>?", "int32?[]?")]
+        [TestCase("Array<IntArray>", "int32[][]")]
+        [TestCase("IntArray", "int32[]")]
+        [TestCase("LongArray", "int64[]")]
+        [TestCase("ShortArray", "int16[]")]
+        [TestCase("ByteArray", "int8[]")]
+        [TestCase("FloatArray", "float32[]")]
+        [TestCase("DoubleArray", "float64[]")]
         [TestCase("BooleanArray", "bool[]")]
         [TestCase("CharArray", "char[]")]
-        [TestCase("IntArray?", "int[]?")]
+        [TestCase("IntArray?", "int32[]?")]
         [TestCase("Widget", "Widget")]
         [TestCase("example.Int", "example.Int")]
         [TestCase("example.Unit", "example.Unit")]
         [TestCase("() -> Unit", "() -> void")]
-        [TestCase("(Int, Array<Int>) -> Unit", "(int, int[]) -> void")]
-        [TestCase("String.(value: Int) -> Array<Int>", "string.(value: int) -> int[]")]
-        [TestCase("((Int) -> Unit)?", "((int) -> void)?")]
+        [TestCase("(Int, Array<Int>) -> Unit", "(int32, int32[]) -> void")]
+        [TestCase("String.(value: Int) -> Array<Int>", "string.(value: int32) -> int32[]")]
+        [TestCase("((Int) -> Unit)?", "((int32) -> void)?")]
         [TestCase("Array<() -> Unit>", "(() -> void)[]")]
         [TestCase("Array<(() -> Unit)?>", "(() -> void)?[]")]
         public void NormalizedTypeNameTest(string source, string expected)
@@ -66,7 +66,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
             Assert.That(arguments, Has.Length.EqualTo(2));
             Assert.That(arguments[0].TypeName, Is.EqualTo("string"));
             Assert.That(arguments[1].TypeName, Is.EqualTo("List"));
-            Assert.That(arguments[1].TemplateArguments.Single().TypeName, Is.EqualTo("int[]"));
+            Assert.That(arguments[1].TemplateArguments.Single().TypeName, Is.EqualTo("int32[]"));
         }
 
         [TestCase("List<Int>?", "List?")]
@@ -78,27 +78,27 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
         {
             var type = ParseType(source);
             Assert.That(type.TypeName, Is.EqualTo(expected));
-            Assert.That(type.TemplateArguments.Single().TypeName, Is.EqualTo("int"));
+            Assert.That(type.TemplateArguments.Single().TypeName, Is.EqualTo("int32"));
         }
 
         [Test]
         public void QualifiedGenericTypesPreserveOuterArgumentsTest()
         {
             var type = ParseType("Outer<Int>.Inner<String>");
-            Assert.That(type.TypeName, Is.EqualTo("Outer<int>.Inner"));
+            Assert.That(type.TypeName, Is.EqualTo("Outer<int32>.Inner"));
             Assert.That(type.TemplateArguments.Single().TypeName, Is.EqualTo("string"));
         }
 
         [TestCase("List<*>", "*")]
-        [TestCase("List<out Int>", "out int")]
-        [TestCase("List<in Int>", "in int")]
+        [TestCase("List<out Int>", "out int32")]
+        [TestCase("List<in Int>", "in int32")]
         public void TypeProjectionTest(string source, string expected)
         {
             Assert.That(ParseType(source).TemplateArguments.Single().TypeName, Is.EqualTo(expected));
         }
 
-        [TestCase("fun values(input: Array<Int>): Array<Int> {}", "int[]")]
-        [TestCase("fun String.values(input: Array<Int>): Array<Int> {}", "int[]")]
+        [TestCase("fun values(input: Array<Int>): Array<Int> {}", "int32[]")]
+        [TestCase("fun String.values(input: Array<Int>): Array<Int> {}", "int32[]")]
         [TestCase("fun values(input: Array<Int>): Unit {}", "void")]
         [TestCase("fun values(input: Array<Int>) {}", "void")]
         public void FunctionSignatureTest(string source, string returnType)
@@ -106,7 +106,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
             var function = new KotlinASTBuilder().BuildFromSource(source, p => p.functionDeclaration()).As<FuncNode>();
             Assert.That(function.Identifier, Is.EqualTo("values"));
             Assert.That(function.ReturnTypeName, Is.EqualTo(returnType));
-            Assert.That(function.Parameters!.Single().Specifiers.TypeName, Is.EqualTo("int[]"));
+            Assert.That(function.Parameters!.Single().Specifiers.TypeName, Is.EqualTo("int32[]"));
         }
 
         [Test]
@@ -132,7 +132,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
             };
             foreach (var type in types) {
                 Assert.That(type.TypeName, Is.EqualTo("List"));
-                Assert.That(type.TemplateArguments.Single().TypeName, Is.EqualTo("int[]"));
+                Assert.That(type.TemplateArguments.Single().TypeName, Is.EqualTo("int32[]"));
             }
         }
     }

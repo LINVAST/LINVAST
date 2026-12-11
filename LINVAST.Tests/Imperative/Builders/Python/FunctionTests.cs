@@ -18,7 +18,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
             var function = source.Children.Single().As<FuncNode>();
 
             Assert.That(function.Identifier, Is.EqualTo("add"));
-            Assert.That(function.ReturnTypeName, Is.EqualTo("int"));
+            Assert.That(function.ReturnTypeName, Is.EqualTo("int32"));
             Assert.That(function.Parameters!.Count(), Is.EqualTo(2));
             Assert.That(function.Parameters!.ElementAt(0).Declarator.Identifier, Is.EqualTo("x"));
             Assert.That(function.Parameters!.ElementAt(1).Declarator.Identifier, Is.EqualTo("y"));
@@ -75,7 +75,7 @@ namespace LINVAST.Tests.Imperative.Builders.Python
 
             Assert.That(parameters.Parameters.Count(), Is.EqualTo(2));
             Assert.That(parameters.Parameters.ElementAt(0).Declarator.Identifier, Is.EqualTo("x"));
-            Assert.That(parameters.Parameters.ElementAt(0).Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(parameters.Parameters.ElementAt(0).Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(parameters.Parameters.ElementAt(1).Declarator.Identifier, Is.EqualTo("y"));
             Assert.That(parameters.Parameters.ElementAt(1).Specifiers.TypeName, Is.EqualTo("string"));
             Assert.That(parameters.IsVariadic, Is.False);

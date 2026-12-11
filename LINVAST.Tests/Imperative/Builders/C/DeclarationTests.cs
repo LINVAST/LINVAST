@@ -31,8 +31,8 @@ namespace LINVAST.Tests.Imperative.Builders.C
         [Test]
         public void SimpleDeclarationTest()
         {
-            this.AssertVariableDeclaration("int x;", "x", "int");
-            this.AssertVariableDeclaration("float y;", "y", "float");
+            this.AssertVariableDeclaration("int x;", "x", "int32");
+            this.AssertVariableDeclaration("float y;", "y", "float32");
             this.AssertVariableDeclaration("Point z;", "z", "Point");
             this.AssertVariableDeclaration("time_t y_y;", "y_y", "time_t");
         }
@@ -50,7 +50,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             this.AssertVariableDeclaration(
                 "static  extern  const    unsigned  int x;",
                 "x",
-                "unsigned int",
+                "uint32",
                 AccessModifiers.Public,
                 QualifierFlags.Static | QualifierFlags.Const
             );
@@ -59,13 +59,13 @@ namespace LINVAST.Tests.Imperative.Builders.C
         [Test]
         public void InitializerDeclarationTest()
         {
-            this.AssertVariableDeclaration("static signed int x = 5;", "x", "int", AccessModifiers.Unspecified, QualifierFlags.Static, 5);
+            this.AssertVariableDeclaration("static signed int x = 5;", "x", "int32", AccessModifiers.Unspecified, QualifierFlags.Static, 5);
         }
 
         [Test]
         public void InitializerExpressionDeclarationTest()
         {
-            this.AssertVariableDeclaration("unsigned short x = 1 << 2 * 4;", "x", "unsigned short", AccessModifiers.Unspecified, value: 1 << 8);
+            this.AssertVariableDeclaration("unsigned short x = 1 << 2 * 4;", "x", "uint16", AccessModifiers.Unspecified, value: 1 << 8);
         }
 
         [Test]
@@ -83,7 +83,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
                 "f",
                 "void",
                 isVariadic: true,
-                @params: (QualifierFlags.Const, "int", "x")
+                @params: (QualifierFlags.Const, "int32", "x")
             );
         }
 
@@ -97,8 +97,8 @@ namespace LINVAST.Tests.Imperative.Builders.C
                 AccessModifiers.Public,
                 QualifierFlags.Static,
                 true,
-                (QualifierFlags.None, "int", "x"),
-                (QualifierFlags.Const | QualifierFlags.Volatile, "unsigned long long", "y")
+                (QualifierFlags.None, "int32", "x"),
+                (QualifierFlags.Const | QualifierFlags.Volatile, "uint64", "y")
             );
         }
 
@@ -108,12 +108,12 @@ namespace LINVAST.Tests.Imperative.Builders.C
             this.AssertFunctionDeclaration(
                 "int f(int a[], const float b[4]);",
                 "f",
-                "int",
+                "int32",
                 AccessModifiers.Unspecified,
                 QualifierFlags.None,
                 false,
-                (QualifierFlags.None, "int", "a"),
-                (QualifierFlags.Const, "float", "b")
+                (QualifierFlags.None, "int32", "a"),
+                (QualifierFlags.Const, "float32", "b")
             );
         }
 
@@ -122,7 +122,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertVariableDeclarationList(
                 "static unsigned int x, y, z;",
-                "unsigned int",
+                "uint32",
                 AccessModifiers.Unspecified, QualifierFlags.Static,
                 ("x", null), ("y", null), ("z", null)
             );
@@ -133,21 +133,21 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertVariableDeclarationList(
                 "extern static int x, y = 7 + (4 - 3), z = 3, w = 3*4 + 7*5, t = 32 >> (2 << 1);",
-                "int",
+                "int32",
                 AccessModifiers.Public, QualifierFlags.Static,
                 ("x", null), ("y", 7 + (4 - 3)), ("z", 3), ("w", 47), ("t", 2)
             );
 
             this.AssertVariableDeclarationList(
                 "extern static int x = 010, y = 0xfF, z = 0xabcdef, w = 0xA + 010, t = 0x1 << 4;",
-                "int",
+                "int32",
                 AccessModifiers.Public, QualifierFlags.Static,
                 ("x", 8), ("y", 0xFF), ("z", 0xABCDEF), ("w", 0xA + 8), ("t", 1 << 4)
             );
 
             this.AssertVariableDeclarationList(
                 "extern static int x = 010u, y = 0xfFl, z = 0xabcdefUL, w = 0xAL + 010l, t = 0x1uLL << 4;",
-                "int",
+                "int32",
                 AccessModifiers.Public, QualifierFlags.Static,
                 ("x", 8), ("y", 0xFF), ("z", 0xABCDEF), ("w", 0xA + 8), ("t", 1 << 4)
             );
@@ -158,21 +158,21 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertVariableDeclarationList(
                 "float x, y = 7.1 + 4.2, z = 3.0, w = 3.2*4.45 + 7.2*5.11 - (5.0/2.5);",
-                "float",
+                "float32",
                 AccessModifiers.Unspecified, QualifierFlags.None,
                 ("x", null), ("y", 11.3), ("z", 3.0), ("w", 49.032)
             );
 
             this.AssertVariableDeclarationList(
                 "float x, y = 7.1f + 4.2, z = 3.0f, w = 3.2L*4.45f + 7.2f*5.11f - (5.0/2.5);",
-                "float",
+                "float32",
                 AccessModifiers.Unspecified, QualifierFlags.None,
                 ("x", null), ("y", 11.3), ("z", 3.0f), ("w", 49.032)
             );
 
             this.AssertVariableDeclarationList(
                 "float x = -1e-10, y = 7.1f + 4.2f, z = +3e-10, w = 3.2e+0*4.45e0 + 7.2*5.11 - (5.0/2.5);",
-                "float",
+                "float32",
                 AccessModifiers.Unspecified, QualifierFlags.None,
                 ("x", -1e-10), ("y", 11.3f), ("z", 3e-10), ("w", 49.032)
             );
@@ -205,21 +205,21 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertArrayDeclaration(
                 "static unsigned int x[3];",
-                "unsigned int",
+                "uint32",
                 "x",
                 3,
                 AccessModifiers.Unspecified, QualifierFlags.Static
             );
             this.AssertArrayDeclaration(
                 "static unsigned int x[3 + 4 * 1 - 3];",
-                "unsigned int",
+                "uint32",
                 "x",
                 4,
                 AccessModifiers.Unspecified, QualifierFlags.Static
             );
             this.AssertArrayDeclaration(
                 "const unsigned long long int x[(2 << 1) / 2];",
-                "unsigned long long int",
+                "uint64",
                 "x",
                 2,
                 AccessModifiers.Unspecified, QualifierFlags.Const
@@ -241,7 +241,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             Assert.That(cube.SizeExpression!.As<ExprListNode>().Expressions.Select(ConstantExpressionEvaluator.Evaluate),
                 Is.EqualTo(new object[] { 2, 3, 4 }));
 
-            this.AssertArrayDeclaration("int values[static 4];", "int", "values", 4);
+            this.AssertArrayDeclaration("int values[static 4];", "int32", "values", 4);
         }
 
         [Test]
@@ -268,7 +268,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
         {
             this.AssertArrayDeclaration(
                 "extern int x[3] = { 3, 4, 5 };",
-                "int",
+                "int32",
                 "x",
                 3,
                 AccessModifiers.Public, QualifierFlags.None,
@@ -276,7 +276,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             );
             this.AssertArrayDeclaration(
                 "const int x[3] = { 1 + 2, 2 << 1 };",
-                "int",
+                "int32",
                 "x",
                 3,
                 AccessModifiers.Unspecified, QualifierFlags.Const,
@@ -284,7 +284,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             );
             this.AssertArrayDeclaration(
                 "int x[] = { 1 + 2, 2 << 1 };",
-                "int",
+                "int32",
                 "x",
                 null,
                 AccessModifiers.Unspecified, QualifierFlags.None,
@@ -292,7 +292,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             );
             this.AssertArrayDeclaration(
                 "volatile int x[] = { 1 + 2, 2 << 1, 200, 0x31 };",
-                "int",
+                "int32",
                 "x",
                 null,
                 AccessModifiers.Unspecified, QualifierFlags.Volatile,
@@ -304,7 +304,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
         public void EmptyAndStaticAssertDeclarationTest()
         {
             DeclStatNode emptyDeclaration = this.GenerateAST("int;").As<DeclStatNode>();
-            Assert.That(emptyDeclaration.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(emptyDeclaration.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(emptyDeclaration.DeclaratorList.Declarators, Is.Empty);
 
             Assert.That(this.GenerateAST("_Static_assert(1, \"ok\");"), Is.InstanceOf<EmptyStatNode>());
@@ -329,7 +329,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
 
             Assert.That(ast.Specifiers.TypeName, Is.EqualTo("Point"));
             Assert.That(decl.Identifier, Is.EqualTo("Point"));
-            Assert.That(decl.Declarations.Select(d => d.Specifiers.TypeName), Is.EqualTo(new[] { "int", "float" }));
+            Assert.That(decl.Declarations.Select(d => d.Specifiers.TypeName), Is.EqualTo(new[] { "int32", "float32" }));
             Assert.That(decl.Declarations.Select(d => d.DeclaratorList.Declarators.Single().Identifier), Is.EqualTo(new[] { "x", "y" }));
         }
 
@@ -360,7 +360,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             Assert.That(fields[0].DeclaratorList.Declarators.Single().Identifier, Is.EqualTo("flags"));
 
             ArrDeclNode values = fields[1].DeclaratorList.Declarators.Single().As<ArrDeclNode>();
-            Assert.That(fields[1].Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(fields[1].Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(values.Identifier, Is.EqualTo("values"));
             Assert.That(ConstantExpressionEvaluator.Evaluate(values.SizeExpression!), Is.EqualTo(3));
 
@@ -376,7 +376,7 @@ namespace LINVAST.Tests.Imperative.Builders.C
             StructNode ast = this.GenerateAST("struct Point { int x, y; };").As<StructNode>();
             DeclStatNode field = ast.DeclaratorList.Declarators.Single().As<TypeDeclNode>().Declarations.Single();
 
-            Assert.That(field.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(field.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(field.DeclaratorList.Declarators.Select(d => d.Identifier), Is.EqualTo(new[] { "x", "y" }));
         }
 

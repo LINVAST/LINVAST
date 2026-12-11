@@ -45,7 +45,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 .Last()
                 .As<DeclStatNode>();
 
-            Assert.That(typeDecl.Specifiers.TypeName, Is.EqualTo("struct { x int }"));
+            Assert.That(typeDecl.Specifiers.TypeName, Is.EqualTo("struct { x int32 }"));
             Assert.That(typeDecl.DeclaratorList.Declarators.Single().Identifier, Is.EqualTo("Point"));
         }
 
@@ -61,7 +61,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
             Assert.That(method.Identifier, Is.EqualTo("Point.Move"));
             Assert.That(method.Parameters, Has.Exactly(2).Items);
             Assert.That(method.Parameters!.Select(p => (p.Specifiers.TypeName, p.Declarator.Identifier)),
-                Is.EqualTo(new[] { ("Point", "p"), ("int", "dx") }));
+                Is.EqualTo(new[] { ("Point", "p"), ("int32", "dx") }));
             Assert.That(method.Definition, Is.Not.Null);
             Assert.That(method.Definition!.Children.Single(), Is.InstanceOf<JumpStatNode>());
         }

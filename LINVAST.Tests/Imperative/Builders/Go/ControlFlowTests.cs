@@ -79,7 +79,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
 
             FuncCallExprNode condition = @switch.Condition.As<FuncCallExprNode>();
             Assert.That(condition.Identifier, Is.EqualTo("__linvast_type_switch"));
-            Assert.That(@switch.Body.Children.Select(c => c.As<LabeledStatNode>().Label), Is.EqualTo(new[] { "case int", "default" }));
+            Assert.That(@switch.Body.Children.Select(c => c.As<LabeledStatNode>().Label), Is.EqualTo(new[] { "case int32", "default" }));
         }
 
         [Test]

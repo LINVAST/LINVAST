@@ -214,14 +214,14 @@ namespace LINVAST.Imperative.Builders.Go
             return new DeclStatNode(context.Start.Line, declSpecs, declList);
         }
 
-        private string InferExpressionListTypeName(GoParser.ExpressionListContext context)
+private string InferExpressionListTypeName(GoParser.ExpressionListContext context)
         {
             ExprNode[] expressions = context.expression().Select(e => this.Visit(e).As<ExprNode>()).ToArray();
             if (expressions.Length == 1 && expressions[0] is LitExprNode literal)
                 return literal.TypeCode switch {
                     TypeCode.Boolean => "bool",
-                    TypeCode.Int64 => "long",
-                    TypeCode.Double => "double",
+                    TypeCode.Int64 => "int64",
+                    TypeCode.Double => "float64",
                     TypeCode.Char => "char",
                     TypeCode.String => "string",
                     _ => "object",

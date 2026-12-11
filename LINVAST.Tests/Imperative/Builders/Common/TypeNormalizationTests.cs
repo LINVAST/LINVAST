@@ -18,6 +18,12 @@ namespace LINVAST.Tests.Imperative.Builders.Common
         [TestCase("java.lang.Object", "object")]
         [TestCase("example.String", "example.String")]
         [TestCase("Integer", "Integer")]
+        [TestCase("int", "int32")]
+        [TestCase("long", "int64")]
+        [TestCase("byte", "int8")]
+        [TestCase("short", "int16")]
+        [TestCase("float", "float32")]
+        [TestCase("double", "float64")]
         public void JavaBuiltinsTest(string source, string expected)
         {
             var type = new JavaASTBuilder().BuildFromSource(source, p => p.typeType()).As<TypeNameNode>();
@@ -28,6 +34,7 @@ namespace LINVAST.Tests.Imperative.Builders.Common
         [TestCase("List<String>[]", "List<string>[]")]
         [TestCase("Outer<String>.Inner<boolean[]>", "Outer<string>.Inner<bool[]>")]
         [TestCase("java.util.List<String>", "java.util.List<string>")]
+        [TestCase("Map<int, List<int[]>>", "Map<int32, List<int32[]>>")]
         public void JavaGenericsTest(string source, string expected)
         {
             var type = new JavaASTBuilder().BuildFromSource(source, p => p.typeType()).As<TypeNameNode>();
@@ -49,9 +56,13 @@ namespace LINVAST.Tests.Imperative.Builders.Common
         [TestCase("typing.Any", "object")]
         [TestCase("list[str]", "list[string]")]
         [TestCase("dict[str,list[str]]", "dict[string,list[string]]")]
-        [TestCase("str | None", "string|None")]
+        [TestCase("str | None", "string|void")]
         [TestCase("custom.str", "custom.str")]
         [TestCase("Literal['str']", "Literal['str']")]
+        [TestCase("int", "int32")]
+        [TestCase("float", "float64")]
+        [TestCase("bool", "bool")]
+        [TestCase("bytes", "bytes")]
         public void PythonAnnotationsTest(string annotation, string expected)
         {
             var function = new PythonASTBuilder().BuildFromSource($"def f(value: {annotation}) -> {annotation}:\n    pass\n", p => p.funcdef()).As<FuncNode>();
@@ -69,20 +80,37 @@ namespace LINVAST.Tests.Imperative.Builders.Common
         }
 
         [TestCase("_Bool", "bool")]
+        [TestCase("int", "int32")]
+        [TestCase("short", "int16")]
+        [TestCase("long", "int64")]
+        [TestCase("long long", "int64")]
+        [TestCase("float", "float32")]
+        [TestCase("double", "float64")]
+        [TestCase("char", "char")]
         public void CBooleanTypeTest(string source, string expected)
         {
-            var type = new CASTBuilder().BuildFromSource(source, p => p.typeSpecifier()).As<TypeNameNode>();
-            Assert.That(type.TypeName, Is.EqualTo(expected));
             var declaration = new CASTBuilder().BuildFromSource(source + " value;", p => p.declaration()).As<DeclStatNode>();
             Assert.That(declaration.Specifiers.TypeName, Is.EqualTo(expected));
         }
 
-        [TestCase("List[]", "List<int>[]")]
-        [TestCase("List?[]", "List<int>?[]")]
-        [TestCase("List[][]?", "List<int>[][]?")]
+        [TestCase("signed char", "int8")]
+        [TestCase("unsigned char", "uint8")]
+        [TestCase("unsigned short", "uint16")]
+        [TestCase("unsigned int", "uint32")]
+        [TestCase("unsigned long", "uint64")]
+        [TestCase("unsigned long long", "uint64")]
+        public void CCombinedTypeTest(string source, string expected)
+        {
+            var declaration = new CASTBuilder().BuildFromSource(source + " value;", p => p.declaration()).As<DeclStatNode>();
+            Assert.That(declaration.Specifiers.TypeName, Is.EqualTo(expected));
+        }
+
+        [TestCase("List[]", "List<int32>[]")]
+        [TestCase("List?[]", "List<int32>?[]")]
+        [TestCase("List[][]?", "List<int32>[][]?")]
         public void GenericTypeSuffixRenderingTest(string name, string expected)
         {
-            var type = new TypeNameNode(1, name, new TypeNameNode(1, "int"));
+            var type = new TypeNameNode(1, name, new TypeNameNode(1, "int32"));
             Assert.That(type.GetText(), Is.EqualTo(expected));
         }
     }

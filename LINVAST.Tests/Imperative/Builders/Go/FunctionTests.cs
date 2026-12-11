@@ -34,7 +34,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 "\nfunc f() int { }",
                 2,
                 "f",
-                "int",
+                "int32",
                 isVariadic: false,
                 AccessModifiers.Unspecified
             );
@@ -43,7 +43,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
         [Test]
         public void SingleParameterDefinitionTest()
         {
-            this.AssertFunctionSignature("\n\n\nfunc f(x int) { }", 4, "f", @params: ("int", "x"));
+            this.AssertFunctionSignature("\n\n\nfunc f(x int) { }", 4, "f", @params: ("int32", "x"));
         }
 
         [Test]
@@ -51,7 +51,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
         {
             this.AssertFunctionSignature(
                 @"func f(x int, y float64, z float32, t Point) { }", 1, "f",
-                @params: new[] { ("int", "x"), ("double", "y"), ("float", "z"), ("Point", "t") }
+                @params: new[] { ("int32", "x"), ("float64", "y"), ("float32", "z"), ("Point", "t") }
             );
         }
 
@@ -62,7 +62,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 func f(x int) uint { 
                     return x;
                 }",
-                2, "f", "uint", @params: ("int", "x")
+                2, "f", "uint32", @params: ("int32", "x")
             );
             Assert.That(f.Definition, Is.Not.Null);
             Assert.That(f.Definition!.Children.Single(), Is.InstanceOf<JumpStatNode>());
@@ -76,7 +76,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                     var z int = 4
                     return 3.0;
                 }",
-                2, "f", "float", isVariadic: true, @params: ("unsigned int", "x")
+                2, "f", "float32", isVariadic: true, @params: ("uint32", "x")
             );
             Assert.That(f.IsVariadic, Is.True);
             Assert.That(f.Definition, Is.Not.Null);
@@ -92,7 +92,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 "func f() (int, string) { return 1, \"ok\" }",
                 1,
                 "f",
-                "(int, string)"
+                "(int32, string)"
             );
 
             JumpStatNode ret = f.Definition!.Children.Single().As<JumpStatNode>();
@@ -106,7 +106,7 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 "func f() (x, y int) { return }",
                 1,
                 "f",
-                "(int x, int y)"
+                "(int32 x, int32 y)"
             );
 
             this.AssertFunctionSignature(

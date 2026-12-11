@@ -32,19 +32,19 @@ namespace LINVAST.Tests.Imperative.Builders.Go
         [Test]
         public void SimpleDeclarationWithTypeTest()
         {
-            this.AssertVariableDeclaration("var i int", "i", "int");
+            this.AssertVariableDeclaration("var i int", "i", "int32");
             this.AssertVariableDeclaration("var a string", "a", "string");
-            this.AssertVariableDeclaration("var l float32", "l", "float");
+            this.AssertVariableDeclaration("var l float32", "l", "float32");
             this.AssertVariableDeclaration("var p Point", "p", "Point");
             this.AssertVariableDeclaration("var b bool", "b", "bool");
             this.AssertVariableDeclaration("var c string = \"abc\"", "c", "string", value: "abc");
-            this.AssertVariableDeclaration("var j int = 1", "j", "int", value:1);
+            this.AssertVariableDeclaration("var j int = 1", "j", "int32", value:1);
         }
 
         [Test]
         public void SimpleDeclarationWithoutTypeTest()
         {
-            this.AssertVariableDeclaration("var i = 33", "i", "long", value: 33);
+            this.AssertVariableDeclaration("var i = 33", "i", "int64", value: 33);
             this.AssertVariableDeclaration("var a = \"abc\" ", "a", "string", value: "abc");
 
             DeclStatNode decl = this.AssertDeclarationNode("var re, im = complexSqrt(-1)", "object");
@@ -57,10 +57,10 @@ namespace LINVAST.Tests.Imperative.Builders.Go
         [Test]
         public void VariableDeclarationListWithTypeTest()
         {
-            this.AssertVariableDeclarationList("var U, V, W float64", "double", AccessModifiers.Unspecified,
+            this.AssertVariableDeclarationList("var U, V, W float64", "float64", AccessModifiers.Unspecified,
                 QualifierFlags.None, ("U", null), ("V", null), ("W", null));
             
-            this.AssertVariableDeclarationList("var x, y float32 = -1, -2", "float", AccessModifiers.Unspecified,
+            this.AssertVariableDeclarationList("var x, y float32 = -1, -2", "float32", AccessModifiers.Unspecified,
                 QualifierFlags.None, ("x", -1), ("y", -2));
         }
 
@@ -73,17 +73,16 @@ namespace LINVAST.Tests.Imperative.Builders.Go
                 QualifierFlags.None, ("x", -1), ("y", "abc"));
         }
 
-        [Test]
+[Test]
         public void ConstDeclarationTest()
         {
             this.AssertVariableDeclaration("const i", "i", "object", AccessModifiers.Unspecified, QualifierFlags.Const);
             
-            this.AssertVariableDeclaration("const i int = 0", "i", "int", AccessModifiers.Unspecified, QualifierFlags.Const, value:0);
-            this.AssertVariableDeclaration("const j = 0", "j", "long", AccessModifiers.Unspecified, QualifierFlags.Const, value:0);
+            this.AssertVariableDeclaration("const i int = 0", "i", "int32", AccessModifiers.Unspecified, QualifierFlags.Const, value:0);
+            this.AssertVariableDeclaration("const j = 0", "j", "int64", AccessModifiers.Unspecified, QualifierFlags.Const, value:0);
             this.AssertVariableDeclaration("const s = \"abc\"", "s", "string", AccessModifiers.Unspecified, QualifierFlags.Const, value: "abc");
-            this.AssertVariableDeclarationList("const x, y float32 = -1, -2", "float", AccessModifiers.Unspecified,
+            this.AssertVariableDeclarationList("const x, y float32 = -1, -2", "float32", AccessModifiers.Unspecified,
                 QualifierFlags.Const, ("x", -1), ("y", -2));
-
         }
 
         [Test]

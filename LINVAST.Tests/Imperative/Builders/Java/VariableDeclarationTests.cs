@@ -116,7 +116,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             Assert.That(ast1.DeclaratorList.Declarators.Single(), Is.InstanceOf<ArrDeclNode>());
             Assert.That(ast1.DeclaratorList.Declarators.Single().Identifier, Is.EqualTo("str"));
 
-            this.AssertArrayDeclaration("int nums[] = {1, 2};", "int", "nums", init: new object[] { 1, 2 });
+            this.AssertArrayDeclaration("int nums[] = {1, 2};", "int32", "nums", init: new object[] { 1, 2 });
         }
 
         [Test]
@@ -124,7 +124,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
         {
             DeclStatNode ast = this.GenerateAST("int left[], right[] = {1, 2};").As<DeclStatNode>();
 
-            Assert.That(ast.Specifiers.TypeName, Is.EqualTo("int"));
+            Assert.That(ast.Specifiers.TypeName, Is.EqualTo("int32"));
             Assert.That(ast.DeclaratorList.Declarators, Has.All.InstanceOf<ArrDeclNode>());
             Assert.That(ast.DeclaratorList.Declarators.Select(d => d.Identifier), Is.EqualTo(new[] { "left", "right" }));
 

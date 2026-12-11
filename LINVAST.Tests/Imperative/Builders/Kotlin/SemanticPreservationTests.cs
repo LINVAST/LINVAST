@@ -40,7 +40,7 @@ namespace LINVAST.Tests.Imperative.Builders.Kotlin
         {
             var function = new KotlinASTBuilder().BuildFromSource("fun f(x: Int = getDefault()): Int = x")
                 .Children.Single().As<FuncNode>();
-            Assert.That(function.ReturnTypeName, Is.EqualTo("int"));
+            Assert.That(function.ReturnTypeName, Is.EqualTo("int32"));
             Assert.That(function.Parameters!.Single().Declarator.As<VarDeclNode>().Initializer!.As<FuncCallExprNode>().Identifier,
                 Is.EqualTo("getDefault"));
             Assert.That(function.Definition!.Children.Single(), Is.TypeOf<JumpStatNode>());

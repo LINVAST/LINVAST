@@ -33,7 +33,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             TypeNameNode ast = this.GenerateAST("int").As<TypeNameNode>();
 
 
-            Assert.That(ast.Identifier, Is.EqualTo("int"));
+            Assert.That(ast.Identifier, Is.EqualTo("int32"));
             Assert.That(ast.TemplateArguments.Count, Is.EqualTo(0));
         }
 
@@ -64,7 +64,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
 
             Assert.That(ast.Identifier, Is.EqualTo("ArrayList"));
             Assert.That(ast.TemplateArguments.Count, Is.EqualTo(1));
-            Assert.That(ast.TemplateArguments.First().Identifier, Is.EqualTo("double"));
+            Assert.That(ast.TemplateArguments.First().Identifier, Is.EqualTo("float64"));
         }
 
         [Test]
@@ -91,8 +91,8 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             Assert.That(ast.TemplateArguments.First().Identifier, Is.EqualTo("string"));
             Assert.That(ast.TemplateArguments.Last().Identifier, Is.EqualTo("Point"));
             Assert.That(ast.TemplateArguments.Last().TemplateArguments.Count, Is.EqualTo(2));
-            Assert.That(ast.TemplateArguments.Last().TemplateArguments.First().Identifier, Is.EqualTo("int"));
-            Assert.That(ast.TemplateArguments.Last().TemplateArguments.Last().Identifier, Is.EqualTo("int"));
+            Assert.That(ast.TemplateArguments.Last().TemplateArguments.First().Identifier, Is.EqualTo("int32"));
+            Assert.That(ast.TemplateArguments.Last().TemplateArguments.Last().Identifier, Is.EqualTo("int32"));
         }
         protected override ASTNode GenerateAST(string src)
         {

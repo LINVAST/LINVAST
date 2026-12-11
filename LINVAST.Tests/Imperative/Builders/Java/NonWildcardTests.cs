@@ -32,7 +32,7 @@ namespace LINVAST.Tests.Imperative.Builders.Java
             TypeNameListNode ast = this.GenerateAST("<int>").As<TypeNameListNode>();
 
             Assert.That(ast.Types.Count, Is.EqualTo(1));
-            Assert.That(ast.Types.First().Identifier, Is.EqualTo("int"));
+            Assert.That(ast.Types.First().Identifier, Is.EqualTo("int32"));
         }
 
         [Test]
